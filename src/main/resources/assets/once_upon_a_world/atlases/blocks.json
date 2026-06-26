@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "once_upon_a_world:entity/test"
+    }
+  ]
+}

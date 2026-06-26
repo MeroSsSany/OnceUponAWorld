@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dev.merosssany.once_upon_a_world.mixin",
+  "package": "dev.merosssany.onceuponaworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
   ],
