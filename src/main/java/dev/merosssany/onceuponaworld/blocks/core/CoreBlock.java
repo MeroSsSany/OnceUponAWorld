@@ -1,10 +1,8 @@
-package dev.merosssany.onceuponaworld.blocks;
+package dev.merosssany.onceuponaworld.blocks.core;
 
-import com.mojang.serialization.MapCodec;
-import dev.merosssany.onceuponaworld.blocks.entity.CoreBlockEntity;
+import dev.merosssany.onceuponaworld.blocks.entity.core.CoreBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -15,7 +13,6 @@ import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -29,8 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class CoreBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<CoreBlock> CODEC = simpleCodec(CoreBlock::new);
+public abstract class CoreBlock<C extends CoreBlockEntity> extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     
     public CoreBlock(Properties properties) {
@@ -39,7 +35,7 @@ public class CoreBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     }
     
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return Block.box(3, 3, 3, 12, 12, 12);
     }
     
@@ -50,7 +46,7 @@ public class CoreBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     }
     
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
+    protected @NotNull BlockState updateShape(BlockState state, @NotNull Direction direction, @NotNull BlockState neighborState, @NotNull LevelAccessor level, @NotNull BlockPos currentPos, @NotNull BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
@@ -58,7 +54,7 @@ public class CoreBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     }
     
     @Override
-    protected FluidState getFluidState(BlockState state) {
+    protected @NotNull FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
     
@@ -68,32 +64,29 @@ public class CoreBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     }
     
     @Override
-    protected @NotNull MapCodec<CoreBlock> codec() {
-        return CODEC;
-    }
-    
-    @Override
     public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
-        return new CoreBlockEntity(pos, state);
+        return create(pos, state);
     }
     
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, @NotNull BlockState state, @NotNull BlockEntityType<T> blockEntityType) {
-        return level.isClientSide() ? createTickerHelper(blockEntityType, ModBlocks.CORE_BLOCK_ENTITY.get(), CoreBlockEntity::tick) : null;
+        return level.isClientSide() ? createTickerHelper(blockEntityType, getType(), CoreBlockEntity::tick) : null;
     }
     
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
+    protected boolean canBeReplaced(@NotNull BlockState state, @NotNull BlockPlaceContext useContext) {
         return false;
     }
     
-    public static CoreBlock create(ResourceLocation location) {
-        return new CoreBlock(BlockBehaviour.Properties.of()
-                .mapColor(MapColor.COLOR_BLUE)
-                .destroyTime(-1.0F)                // Makes it completely unbreakable in survival (like bedrock)
-                .explosionResistance(3600000.0F)   // Immune to all TNT, Creeper, and Wither explosions
-                .lightLevel(state -> 15)           // Emits full light level 15
-                .noOcclusion()                     // Essential for small/transparent block models
-                .pushReaction(PushReaction.BLOCK));
+    public static Properties apply(Properties properties) {
+        return properties.mapColor(MapColor.COLOR_BLUE)
+                .destroyTime(-1.0F)
+                .explosionResistance(3600000.0F)
+                .lightLevel(state -> 15)
+                .noOcclusion()
+                .pushReaction(PushReaction.BLOCK);
     }
+    
+    public abstract BlockEntity create(BlockPos pos, BlockState state);
+    public abstract BlockEntityType<C> getType();
 }

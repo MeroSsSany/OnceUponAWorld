@@ -3,7 +3,7 @@ package dev.merosssany.onceuponaworld.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.merosssany.onceuponaworld.UponAWorld;
-import dev.merosssany.onceuponaworld.blocks.entity.CoreBlockEntity;
+import dev.merosssany.onceuponaworld.blocks.entity.core.CoreBlockEntity;
 import dev.merosssany.onceuponaworld.models.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -33,8 +34,8 @@ public class CoreRenderer implements BlockEntityRenderer<CoreBlockEntity> {
     public void render(
             CoreBlockEntity core,
             float partialTick,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
+            @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource buffer,
             int packedLight,
             int packedOverlay
     ) {

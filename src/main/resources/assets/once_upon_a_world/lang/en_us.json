@@ -1,5 +1,8 @@
 {
-  "itemGroup.once_upon_a_world": "Example Mod Tab",
-  "block.once_upon_a_world.example_block": "Example Block",
-  "item.once_upon_a_world.example_item": "Example Item"
+  "creativetab.once_upon_a_world": "Once Upon a World",
+  "block.once_upon_a_world.block_core": "Block Core",
+  "block.once_upon_a_world.entity_core": "Entity Core",
+  "block.once_upon_a_world.item_core": "Item Core",
+  "block.once_upon_a_world.magic_core": "Magic Core",
+  "block.once_upon_a_world.deepslate_keyhole": "Deepslate Bricks Keyhole"
 }

@@ -1,4 +1,4 @@
-package dev.merosssany.onceuponaworld.blocks.entity;
+package dev.merosssany.onceuponaworld.blocks.entity.core;
 
 import dev.merosssany.onceuponaworld.UponAWorld;
 import dev.merosssany.onceuponaworld.blocks.ModBlocks;
@@ -9,20 +9,18 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class CoreBlockEntity extends BlockEntity {
+public abstract class CoreBlockEntity extends BlockEntity {
     public float tick = 0;
     private boolean active;
     private boolean prevActive;
     
-    public CoreBlockEntity(BlockPos pos, BlockState blockState) {
-        super(ModBlocks.CORE_BLOCK_ENTITY.get(), pos, blockState);
+    public CoreBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
+        super(type, pos, blockState);
     }
     
     public static void tick(Level level, BlockPos pos, BlockState state, CoreBlockEntity blockEntity) {
@@ -82,10 +80,5 @@ public class CoreBlockEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
     
-    public ResourceLocation getCore() {
-        return ResourceLocation.fromNamespaceAndPath(
-                UponAWorld.MODID,
-                "textures/entity/test.png"
-        );
-    }
+    public abstract ResourceLocation getCore();
 }

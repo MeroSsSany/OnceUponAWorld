@@ -2,12 +2,37 @@ package dev.merosssany.onceuponaworld;
 
 import dev.merosssany.onceuponaworld.blocks.ModBlocks;
 import dev.merosssany.onceuponaworld.events.ClientEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(UponAWorld.MODID)
 public class UponAWorld {
     public static final String MODID = "once_upon_a_world";
+    
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, UponAWorld.MODID);
+    
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB =
+            CREATIVE_MODE_TABS.register("once_upon_a_world_tab", () -> CreativeModeTab.builder()
+                    // The icon that displays on the tab layout grid
+                    .icon(() -> new ItemStack(ModBlocks.DEEPSLATE_KEY_HOLE.get()))
+                    // The display translation title
+                    .title(Component.translatable("creativetab.once_upon_a_world"))
+                    // Populates the items inside your tab in order
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModBlocks.MAGIC_CORE_BLOCK_ITEM.get());
+                        output.accept(ModBlocks.ITEM_CORE_BLOCK_ITEM.get());
+                        output.accept(ModBlocks.ENTITY_CORE_BLOCK_ITEM.get());
+                        output.accept(ModBlocks.BLOCK_CORE_BLOCK_ITEM.get());
+                        output.accept(ModBlocks.DEEPSLATE_KEY_HOLE.get());
+                    })
+                    .build());
     
     public UponAWorld(IEventBus bus) {
         ModBlocks.register(bus);
