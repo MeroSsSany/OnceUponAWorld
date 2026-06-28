@@ -1,13 +1,17 @@
 package dev.merosssany.onceuponaworld;
 
+import dev.merosssany.onceuponaworld.attachment.ModAttachments;
 import dev.merosssany.onceuponaworld.blocks.ModBlocks;
 import dev.merosssany.onceuponaworld.events.ClientEvents;
+import dev.merosssany.onceuponaworld.mutations.Leviathan;
+import dev.merosssany.onceuponaworld.registry.MutationRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -33,9 +37,18 @@ public class UponAWorld {
                         output.accept(ModBlocks.DEEPSLATE_KEY_HOLE.get());
                     })
                     .build());
+    private static MutationRegistry registry;
+    
+    public static MutationRegistry getRegistry() {
+        return registry;
+    }
     
     public UponAWorld(IEventBus bus) {
         ModBlocks.register(bus);
         bus.register(ClientEvents.class);
+        ModAttachments.register(bus);
+        
+        registry = new MutationRegistry(NeoForge.EVENT_BUS);
+        registry.register(new Leviathan());
     }
 }

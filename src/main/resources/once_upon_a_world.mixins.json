@@ -4,6 +4,7 @@
   "package": "dev.merosssany.onceuponaworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EntityMixin"
   ],
   "client": [
   ],
