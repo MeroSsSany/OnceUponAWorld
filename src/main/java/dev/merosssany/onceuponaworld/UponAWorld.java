@@ -3,6 +3,7 @@ package dev.merosssany.onceuponaworld;
 import dev.merosssany.onceuponaworld.attachment.ModAttachments;
 import dev.merosssany.onceuponaworld.blocks.ModBlocks;
 import dev.merosssany.onceuponaworld.events.ClientEvents;
+import dev.merosssany.onceuponaworld.events.commands.ModCommandType;
 import dev.merosssany.onceuponaworld.mutations.Leviathan;
 import dev.merosssany.onceuponaworld.registry.MutationRegistry;
 import net.minecraft.core.registries.Registries;
@@ -24,11 +25,8 @@ public class UponAWorld {
     
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB =
             CREATIVE_MODE_TABS.register("once_upon_a_world_tab", () -> CreativeModeTab.builder()
-                    // The icon that displays on the tab layout grid
                     .icon(() -> new ItemStack(ModBlocks.DEEPSLATE_KEY_HOLE.get()))
-                    // The display translation title
                     .title(Component.translatable("creativetab.once_upon_a_world"))
-                    // Populates the items inside your tab in order
                     .displayItems((parameters, output) -> {
                         output.accept(ModBlocks.MAGIC_CORE_BLOCK_ITEM.get());
                         output.accept(ModBlocks.ITEM_CORE_BLOCK_ITEM.get());
@@ -47,6 +45,7 @@ public class UponAWorld {
         ModBlocks.register(bus);
         bus.register(ClientEvents.class);
         ModAttachments.register(bus);
+        ModCommandType.register(bus);
         
         registry = new MutationRegistry(NeoForge.EVENT_BUS);
         registry.register(new Leviathan());

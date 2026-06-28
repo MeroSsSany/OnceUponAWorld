@@ -1,7 +1,6 @@
 package dev.merosssany.onceuponaworld.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.merosssany.onceuponaworld.blocks.ModBlocks;
 import dev.merosssany.onceuponaworld.blocks.core.CoreBlock;
 import dev.merosssany.onceuponaworld.blocks.entity.core.CoreBlockEntity;
 import net.minecraft.client.Minecraft;

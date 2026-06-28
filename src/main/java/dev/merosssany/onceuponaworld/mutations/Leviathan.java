@@ -21,9 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FogType;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
@@ -34,7 +32,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import static dev.merosssany.onceuponaworld.mutations.MutationStorage.getMutationLevel;
 
 public class Leviathan extends Mutation {
-    private static final ResourceLocation MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "mutation_leviathan_swim");
+    private static final ResourceLocation SWIMMING_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "mutation_leviathan_swim");
+    private static final ResourceLocation MINING_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "mutation_leviathan_mining");
     
     public static final double SWIM_VALUE_PER_LVL = 1.566D;
     public static final double BASE_MINUTES_UNDERWATER = 5;
@@ -96,11 +95,11 @@ public class Leviathan extends Mutation {
             totalWeightPenalty = Math.min(0.90D, totalWeightPenalty);
             double targetBoost = maxBoost * (1.0D - totalWeightPenalty) - 1;
             
-            AttributeModifier existing = instance.getModifier(MODIFIER_ID);
+            AttributeModifier existing = instance.getModifier(SWIMMING_MODIFIER_ID);
             
             if (lvl <= 0) {
                 if (existing != null) {
-                    instance.removeModifier(MODIFIER_ID);
+                    instance.removeModifier(SWIMMING_MODIFIER_ID);
                 }
                 return;
             }
@@ -110,17 +109,16 @@ public class Leviathan extends Mutation {
             }
             
             if (existing != null) {
-                instance.removeModifier(MODIFIER_ID);
+                instance.removeModifier(SWIMMING_MODIFIER_ID);
             }
             
-            AttributeModifier modifier = new AttributeModifier(MODIFIER_ID, targetBoost, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            AttributeModifier modifier = new AttributeModifier(SWIMMING_MODIFIER_ID, targetBoost, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
             instance.addPermanentModifier(modifier);
         }
         
         AttributeInstance miningInstance = player.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
         
         if (miningInstance != null) {
-            ResourceLocation MINING_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "mutation_leviathan_mining");
             AttributeModifier existingMining = miningInstance.getModifier(MINING_MODIFIER_ID);
             
             if (lvl <= 0) {
@@ -142,6 +140,15 @@ public class Leviathan extends Mutation {
                 }
             }
         }
+    }
+    
+    @Override
+    public void clear(Player player) {
+        AttributeInstance swimSpeed = player.getAttribute(NeoForgeMod.SWIM_SPEED);
+        AttributeInstance miningSpeed = player.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
+        
+        swimSpeed.removeModifier(SWIMMING_MODIFIER_ID);
+        miningSpeed.removeModifier(MINING_MODIFIER_ID);
     }
     
     @Override

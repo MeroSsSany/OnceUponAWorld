@@ -29,6 +29,6 @@ public abstract class Mutation {
     }
     
     public abstract void apply(Level level, Player player, int lvl);
-    
+    public abstract void clear(Player player);
     public abstract Object getClientEventListener();
 }
