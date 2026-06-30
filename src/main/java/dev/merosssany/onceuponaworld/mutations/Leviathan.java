@@ -49,7 +49,7 @@ public class Leviathan extends Mutation {
     public static final double WATER_DAMAGE_PER_LEVEL = 1;
     public static final double SLOWNESS_MULTIPLIER = 0.75;
     
-    private static final TagKey<Item> RAW_FISH = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "foods/raw_fish"));
+    public static final TagKey<Item> RAW_FISH = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "foods/raw_fish"));
     public static final TagKey<Item> COOKED_FISH = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_fish"));
     
     public Leviathan() {
