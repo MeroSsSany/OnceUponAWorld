@@ -4,5 +4,7 @@
   "block.once_upon_a_world.entity_core": "Entity Core",
   "block.once_upon_a_world.item_core": "Item Core",
   "block.once_upon_a_world.magic_core": "Magic Core",
-  "block.once_upon_a_world.deepslate_keyhole": "Deepslate Bricks Keyhole"
+  "block.once_upon_a_world.deepslate_keyhole": "Deepslate Bricks Keyhole",
+  "death.attack.faded": "%1$s had faded away",
+  "death.attack.faded.player": "%1$s had faded away with help of %2$s"
 }

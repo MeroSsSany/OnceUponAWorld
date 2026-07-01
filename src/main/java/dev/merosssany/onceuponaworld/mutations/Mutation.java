@@ -18,6 +18,10 @@ public abstract class Mutation {
         return -1;
     }
     
+    public boolean naturalHealing(Player player) {
+        return true;
+    }
+    
     public void register(IEventBus bus) {
         bus.register(this);
         if (FMLEnvironment.dist.isClient()) {

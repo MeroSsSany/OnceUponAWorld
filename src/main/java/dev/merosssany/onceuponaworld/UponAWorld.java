@@ -6,6 +6,7 @@ import dev.merosssany.onceuponaworld.events.ClientEvents;
 import dev.merosssany.onceuponaworld.events.commands.ModCommandType;
 import dev.merosssany.onceuponaworld.mutations.Carrionborn;
 import dev.merosssany.onceuponaworld.mutations.Leviathan;
+import dev.merosssany.onceuponaworld.mutations.Umbral;
 import dev.merosssany.onceuponaworld.registry.MutationRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -51,5 +52,6 @@ public class UponAWorld {
         registry = new MutationRegistry(NeoForge.EVENT_BUS);
         registry.register(new Leviathan());
         registry.register(new Carrionborn());
+        registry.register(new Umbral());
     }
 }
