@@ -32,7 +32,18 @@ public abstract class Mutation {
         }
     }
     
+    public Object getClientEventListener() {
+        return null;
+    }
+    
+    public boolean invertedHealAndHarm(Player player) {
+        return false;
+    }
+    
+    public boolean swimInLava() {
+        return false;
+    }
+    
     public abstract void apply(Level level, Player player, int lvl);
     public abstract void clear(Player player);
-    public abstract Object getClientEventListener();
 }

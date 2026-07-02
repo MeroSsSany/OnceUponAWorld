@@ -5,7 +5,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.TickTask;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
@@ -20,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -118,22 +118,6 @@ public class Carrionborn extends Mutation {
             if (event.getEffectInstance().getEffect() == MobEffects.REGENERATION) {
                 event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
             }
-            
-            // Instant Health
-            if (event.getEffectInstance().getEffect() == MobEffects.HEAL) {
-                event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
-                int amp = event.getEffectInstance().getAmplifier() + 1;
-                player.level().getServer().tell(new TickTask(0, () -> {
-                    player.hurt(player.damageSources().magic(), 2.0F * amp);
-                }));
-            }
-            
-            // Instant Harming
-            if (event.getEffectInstance().getEffect() == MobEffects.HARM) {
-                event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
-                int amp = event.getEffectInstance().getAmplifier() + 1;
-                player.level().getServer().tell(new TickTask(0, () -> player.heal(2.0F * amp)));
-            }
         }
     }
     
@@ -165,6 +149,10 @@ public class Carrionborn extends Mutation {
         }
     }
     
+    @Override
+    public boolean invertedHealAndHarm(Player player) {
+        return true;
+    }
     
     @Override
     public Object getClientEventListener() {
@@ -195,6 +183,12 @@ public class Carrionborn extends Mutation {
                 
                 player.setSprinting(false);
             }
+        }
+        
+        @SubscribeEvent
+        public void onRenderGuiLayer(RenderGuiLayerEvent.Pre event) {
+            if (getMutationLevel(Minecraft.getInstance().player, mutation.name) == 0) return;
+            if (event.getName().getPath().equals("air_level")) event.setCanceled(true);
         }
     }
 }

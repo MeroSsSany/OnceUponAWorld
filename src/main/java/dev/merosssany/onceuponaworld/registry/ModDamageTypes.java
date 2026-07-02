@@ -11,4 +11,14 @@ public class ModDamageTypes {
         Registries.DAMAGE_TYPE, 
         ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "faded")
     );
+    
+    public static final ResourceKey<DamageType> DISSOLVED_IN_WATER = ResourceKey.create(
+            Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "melt_water")
+    );
+    
+    public static final ResourceKey<DamageType> DISSOLVED_IN_RAIN = ResourceKey.create(
+            Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "melt_rain")
+    );
 }

@@ -67,4 +67,8 @@ public class MutationStorage {
             player.setData(ModAttachments.PLAYER_MUTATION, new PlayerMutations(mutations));
         }
     }
+    
+    public static boolean isMutated(Player player, String name) {
+        return getMutationLevel(player, name) > 0;
+    }
 }

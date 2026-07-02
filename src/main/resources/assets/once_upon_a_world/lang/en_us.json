@@ -6,5 +6,9 @@
   "block.once_upon_a_world.magic_core": "Magic Core",
   "block.once_upon_a_world.deepslate_keyhole": "Deepslate Bricks Keyhole",
   "death.attack.faded": "%1$s had faded away",
-  "death.attack.faded.player": "%1$s had faded away with help of %2$s"
+  "death.attack.faded.player": "%1$s had faded away while trying to escape %2$s",
+  "death.attack.melt_into_water": "%1$s dissolved in water",
+  "death.attack.melt_into_water.player": "%2$s made %1$s dissolve in water",
+  "death.attack.melt_into_rain": "%1$s dissolved in the rain",
+  "death.attack.melt_into_rain.player": "%2$s left %1$s to dissolve in the rain"
 }

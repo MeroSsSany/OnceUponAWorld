@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "EntityMixin",
-    "FoodDataMixin"
+    "FoodDataMixin",
+    "IEntityExtensionMixin",
+    "LivingEntityMixin"
   ],
   "client": [
   ],

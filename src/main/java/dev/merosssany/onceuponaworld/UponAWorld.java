@@ -5,6 +5,7 @@ import dev.merosssany.onceuponaworld.blocks.ModBlocks;
 import dev.merosssany.onceuponaworld.events.ClientEvents;
 import dev.merosssany.onceuponaworld.events.commands.ModCommandType;
 import dev.merosssany.onceuponaworld.mutations.Carrionborn;
+import dev.merosssany.onceuponaworld.mutations.Emberborn;
 import dev.merosssany.onceuponaworld.mutations.Leviathan;
 import dev.merosssany.onceuponaworld.mutations.Umbral;
 import dev.merosssany.onceuponaworld.registry.MutationRegistry;
@@ -53,5 +54,6 @@ public class UponAWorld {
         registry.register(new Leviathan());
         registry.register(new Carrionborn());
         registry.register(new Umbral());
+        registry.register(new Emberborn());
     }
 }
