@@ -1,16 +1,9 @@
 package dev.merosssany.onceuponaworld.hud;
 
-import dev.merosssany.onceuponaworld.mutations.Skyborn;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.NotNull;
-
-import static dev.merosssany.onceuponaworld.mutations.MutationStorage.isMutated;
 
 public abstract class StatusBar {
     protected final int numberOfSprites;

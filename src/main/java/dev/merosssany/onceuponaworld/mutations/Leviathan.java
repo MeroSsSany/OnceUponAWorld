@@ -78,10 +78,10 @@ public class Leviathan extends Mutation {
                                 // Define how restrictive each slot naturally is (percentage modifier per armor point)
                                 double slotFactor = switch (slot) {
                                     case CHEST -> 0.025D; // 2.5% penalty per armor point
-                                    case LEGS  -> 0.04D; // 4% penalty per armor point
-                                    case FEET  -> 0.02D; // 2% penalty per armor point
-                                    case HEAD  -> 0.01D; // 1% penalty per armor point
-                                    default    -> 0.00D;
+                                    case LEGS -> 0.04D; // 4% penalty per armor point
+                                    case FEET -> 0.02D; // 2% penalty per armor point
+                                    case HEAD -> 0.01D; // 1% penalty per armor point
+                                    default -> 0.00D;
                                 };
                                 
                                 totalWeightPenalty += (armorValue * slotFactor * SLOWNESS_MULTIPLIER);
@@ -96,13 +96,6 @@ public class Leviathan extends Mutation {
             double targetBoost = maxBoost * (1.0D - totalWeightPenalty) - 1;
             
             AttributeModifier existing = instance.getModifier(SWIMMING_MODIFIER_ID);
-            
-            if (lvl <= 0) {
-                if (existing != null) {
-                    instance.removeModifier(SWIMMING_MODIFIER_ID);
-                }
-                return;
-            }
             
             if (existing != null && existing.amount() == targetBoost) {
                 return;
@@ -120,25 +113,21 @@ public class Leviathan extends Mutation {
         
         if (miningInstance != null) {
             AttributeModifier existingMining = miningInstance.getModifier(MINING_MODIFIER_ID);
+            double targetMiningBoost = 8.0D;
             
-            if (lvl <= 0) {
+            if (existingMining == null || existingMining.amount() != targetMiningBoost) {
                 if (existingMining != null) miningInstance.removeModifier(MINING_MODIFIER_ID);
-            } else {
-                double targetMiningBoost = 8.0D;
                 
-                if (existingMining == null || existingMining.amount() != targetMiningBoost) {
-                    if (existingMining != null) miningInstance.removeModifier(MINING_MODIFIER_ID);
-                    
-                    miningInstance.removeModifier(MINING_MODIFIER_ID);
-                    miningInstance.addTransientModifier(
-                            new AttributeModifier(
-                                    MINING_MODIFIER_ID,
-                                    targetMiningBoost,
-                                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                            )
-                    );
-                }
+                miningInstance.removeModifier(MINING_MODIFIER_ID);
+                miningInstance.addTransientModifier(
+                        new AttributeModifier(
+                                MINING_MODIFIER_ID,
+                                targetMiningBoost,
+                                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                        )
+                );
             }
+            
         }
     }
     
@@ -201,7 +190,7 @@ public class Leviathan extends Mutation {
                 );
                 
                 stomach.setSaturation(saturation);
-            
+                
             } else if (item.is(COOKED_FISH)) {
                 float saturation = Math.min(
                         stomach.getFoodLevel(),
@@ -234,7 +223,7 @@ public class Leviathan extends Mutation {
         
         Entity source = event.getSource().getEntity();
         Entity target = event.getEntity();
-                    float damage = event.getAmount();
+        float damage = event.getAmount();
         
         // Leviathan getting hit
         if (target instanceof Player player) {
@@ -265,7 +254,7 @@ public class Leviathan extends Mutation {
             if (level > 0) {
                 if (!target.isInWaterOrBubble()) return;
                 
-                double waterBonus = WATER_DAMAGE_MULTIPLIER + (WATER_DAMAGE_PER_LEVEL * (level -1));
+                double waterBonus = WATER_DAMAGE_MULTIPLIER + (WATER_DAMAGE_PER_LEVEL * (level - 1));
                 if (Float.isFinite(damage) && damage < 1_000_000F) {
                     event.setAmount(damage * (float) waterBonus);
                 }
