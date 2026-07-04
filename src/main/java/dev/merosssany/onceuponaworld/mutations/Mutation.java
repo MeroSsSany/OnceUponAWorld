@@ -4,6 +4,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public abstract class Mutation {
     public final String name;
@@ -43,6 +45,8 @@ public abstract class Mutation {
     public boolean swimInLava() {
         return false;
     }
+    
+    public void registerAttachments(DeferredRegister<AttachmentType<?>> register) {}
     
     public abstract void apply(Level level, Player player, int lvl);
     public abstract void clear(Player player);

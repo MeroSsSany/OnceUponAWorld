@@ -17,6 +17,7 @@ public abstract class Registry<K, V> {
     }
     
     public void register(K key, V value) {
+        if (containsKey(key)) return;
         entries.put(key, value);
     }
     

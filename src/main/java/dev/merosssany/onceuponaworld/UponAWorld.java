@@ -4,10 +4,8 @@ import dev.merosssany.onceuponaworld.attachment.ModAttachments;
 import dev.merosssany.onceuponaworld.blocks.ModBlocks;
 import dev.merosssany.onceuponaworld.events.ClientEvents;
 import dev.merosssany.onceuponaworld.events.commands.ModCommandType;
-import dev.merosssany.onceuponaworld.mutations.Carrionborn;
-import dev.merosssany.onceuponaworld.mutations.Emberborn;
-import dev.merosssany.onceuponaworld.mutations.Leviathan;
-import dev.merosssany.onceuponaworld.mutations.Umbral;
+import dev.merosssany.onceuponaworld.mutations.*;
+import dev.merosssany.onceuponaworld.registry.ModSoundEvents;
 import dev.merosssany.onceuponaworld.registry.MutationRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -45,15 +43,18 @@ public class UponAWorld {
     }
     
     public UponAWorld(IEventBus bus) {
-        ModBlocks.register(bus);
-        bus.register(ClientEvents.class);
-        ModAttachments.register(bus);
-        ModCommandType.register(bus);
-        
         registry = new MutationRegistry(NeoForge.EVENT_BUS);
         registry.register(new Leviathan());
         registry.register(new Carrionborn());
         registry.register(new Umbral());
         registry.register(new Emberborn());
+        registry.register(new Skyborn());
+        
+        ModBlocks.register(bus);
+        bus.register(ClientEvents.class);
+        ModAttachments.register(bus);
+        ModCommandType.register(bus);
+        ModSoundEvents.register(bus);
+        CREATIVE_MODE_TABS.register(bus);
     }
 }

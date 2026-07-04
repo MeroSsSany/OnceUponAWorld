@@ -1,6 +1,7 @@
 package dev.merosssany.onceuponaworld.attachment;
 
 import dev.merosssany.onceuponaworld.UponAWorld;
+import dev.merosssany.onceuponaworld.mutations.Mutation;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -22,6 +23,10 @@ public class ModAttachments {
     );
     
     public static void register(IEventBus bus) {
+        for (Mutation mutation : UponAWorld.getRegistry().values()) {
+            mutation.registerAttachments(ATTACHMENT);
+        }
+        
         ATTACHMENT.register(bus);
     }
 }

@@ -120,7 +120,6 @@ public class ModCommands {
         
         for (ServerPlayer player : targets) {
             MutationStorage.addOrUpdateMutation(player, mutation.name, level);
-            if (mutationName != null) mutation.apply(player.level(), player, level);
             
             if (player.equals(context.getSource().getPlayer())) continue;
             if (level > 0) {

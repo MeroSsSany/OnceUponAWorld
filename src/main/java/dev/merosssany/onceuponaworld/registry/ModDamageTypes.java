@@ -21,4 +21,8 @@ public class ModDamageTypes {
             Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "melt_rain")
     );
+    public static final ResourceKey<DamageType> CLAUSTROPHOBIA = ResourceKey.create(
+            Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "claustrophobia")
+    );
 }

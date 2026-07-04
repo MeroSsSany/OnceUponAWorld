@@ -11,21 +11,18 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.List;
 
-import static dev.merosssany.onceuponaworld.mutations.MutationStorage.getMutationLevel;
-
 @EventBusSubscriber(modid = UponAWorld.MODID)
 public class ServerEvents {
     @SubscribeEvent
-    public static void onPlayerClone(PlayerEvent.Clone event) {
-        if (event.isWasDeath()) {
-            Player player = event.getOriginal();
-            if (player.hasData(ModAttachments.PLAYER_MUTATION)) {
-                List<LiveMutation> mutationList = player.getData(ModAttachments.PLAYER_MUTATION).mutationList();
-                
-                for (LiveMutation liveMutation : mutationList) {
-                    Mutation mutation = UponAWorld.getRegistry().get(liveMutation.id());
-                    mutation.apply(event.getEntity().level(), event.getEntity(), getMutationLevel(player, mutation.name));
-                }
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        Player player = event.getEntity();
+        
+        if (player.hasData(ModAttachments.PLAYER_MUTATION)) {
+            List<LiveMutation> mutations = player.getData(ModAttachments.PLAYER_MUTATION).mutationList();
+            
+            for (LiveMutation liveMutation : mutations) {
+                Mutation mutation = UponAWorld.getRegistry().get(liveMutation.id());
+                mutation.apply(player.level(), player, liveMutation.lvl());
             }
         }
     }
