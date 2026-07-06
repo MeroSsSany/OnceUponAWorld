@@ -55,8 +55,9 @@ public class Umbral extends Mutation {
             player.getFoodData().setFoodLevel(16);
             if (isSafe(player)) {
                 if (player.tickCount % 20 == 0) {
-                    player.heal((float) (HEAL_PER_LEVEL * level));
+                    player.heal((float) (HEAL_PER_LEVEL + ((double) level / 2)));
                 }
+                
                 return;
             }
             

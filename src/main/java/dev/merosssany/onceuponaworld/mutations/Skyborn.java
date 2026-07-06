@@ -260,6 +260,8 @@ public class Skyborn extends Mutation {
                         graphics.guiHeight() - Minecraft.getInstance().gui.rightHeight,
                         true
                 );
+                
+                Minecraft.getInstance().gui.rightHeight += 10;
             }
         }
     }

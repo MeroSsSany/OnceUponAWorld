@@ -12,5 +12,7 @@
   "death.attack.melt_into_rain": "%1$s dissolved in the rain",
   "death.attack.melt_into_rain.player": "%2$s left %1$s to dissolve in the rain",
   "death.attack.claustrophobia": "%1$s was overwhelmed by claustrophobia",
-  "death.attack.claustrophobia.player": "%2$s kept %1$s away from the open sky"
+  "death.attack.claustrophobia.player": "%2$s kept %1$s away from the open sky",
+  "key.onceuponaworld.mutation_use_1": "Use Active Ability 1",
+  "key.categories.onceuponaworld": "Once Upon a World"
 }

@@ -30,6 +30,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import static dev.merosssany.onceuponaworld.mutations.MutationStorage.getMutationLevel;
+import static dev.merosssany.onceuponaworld.mutations.MutationStorage.isMutated;
 
 public class Leviathan extends Mutation {
     private static final ResourceLocation SWIMMING_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "mutation_leviathan_swim");
@@ -166,6 +167,7 @@ public class Leviathan extends Mutation {
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
+        if (!isMutated(player, name)) return;
         if (player.level().isClientSide) return;
         apply(player.level(), player, getMutationLevel(player, name));
     }

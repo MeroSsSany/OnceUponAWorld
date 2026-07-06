@@ -29,6 +29,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import static dev.merosssany.onceuponaworld.mutations.Leviathan.RAW_FISH;
 import static dev.merosssany.onceuponaworld.mutations.MutationStorage.getMutationLevel;
+import static dev.merosssany.onceuponaworld.mutations.MutationStorage.isMutated;
 
 public class Carrionborn extends Mutation {
     public static final TagKey<Item> RAW_MEAT = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"));
@@ -187,7 +188,7 @@ public class Carrionborn extends Mutation {
         
         @SubscribeEvent
         public void onRenderGuiLayer(RenderGuiLayerEvent.Pre event) {
-            if (getMutationLevel(Minecraft.getInstance().player, mutation.name) == 0) return;
+            if (isMutated(Minecraft.getInstance().player, mutation.name)) return;
             if (event.getName().getPath().equals("air_level")) event.setCanceled(true);
         }
     }

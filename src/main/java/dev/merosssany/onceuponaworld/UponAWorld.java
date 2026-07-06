@@ -1,9 +1,11 @@
 package dev.merosssany.onceuponaworld;
 
+import com.mojang.logging.LogUtils;
 import dev.merosssany.onceuponaworld.attachment.ModAttachments;
 import dev.merosssany.onceuponaworld.blocks.ModBlocks;
 import dev.merosssany.onceuponaworld.events.ClientEvents;
 import dev.merosssany.onceuponaworld.events.commands.ModCommandType;
+import dev.merosssany.onceuponaworld.minigame.WheelOfFaith;
 import dev.merosssany.onceuponaworld.mutations.*;
 import dev.merosssany.onceuponaworld.registry.ModSoundEvents;
 import dev.merosssany.onceuponaworld.registry.MutationRegistry;
@@ -16,6 +18,9 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.slf4j.Logger;
+
+import java.io.IOException;
 
 @Mod(UponAWorld.MODID)
 public class UponAWorld {
@@ -36,6 +41,7 @@ public class UponAWorld {
                         output.accept(ModBlocks.DEEPSLATE_KEY_HOLE.get());
                     })
                     .build());
+    public static final Logger LOGGER = LogUtils.getLogger();
     private static MutationRegistry registry;
     
     public static MutationRegistry getRegistry() {
