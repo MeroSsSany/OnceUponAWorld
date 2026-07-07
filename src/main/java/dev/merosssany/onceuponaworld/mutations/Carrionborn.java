@@ -1,5 +1,6 @@
 package dev.merosssany.onceuponaworld.mutations;
 
+import dev.merosssany.osmiumlib.events.LivingInvertedEffectsEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.component.DataComponents;
@@ -150,9 +151,14 @@ public class Carrionborn extends Mutation {
         }
     }
     
-    @Override
-    public boolean invertedHealAndHarm(Player player) {
-        return true;
+    @SubscribeEvent
+    public void onLivingInvertedEffects(LivingInvertedEffectsEvent event) {
+        if (event.getEntity() instanceof Player player) {
+            if (isMutated(player, name)) {
+                event.setInvert(true);
+                event.setCanceled(true);
+            }
+        }
     }
     
     @Override

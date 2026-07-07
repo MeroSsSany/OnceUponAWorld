@@ -80,7 +80,7 @@ public class WheelOfFaith {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             MutationStorage.wipeAllMutations(player);
             Mutation mutation = mutations.get(random.nextInt(mutations.size()));
-            int lvl = random.nextInt(1, 6);
+            int lvl = random.nextInt(1, 4);
             
             MutationStorage.addOrUpdateMutation(player, mutation.name, lvl);
             

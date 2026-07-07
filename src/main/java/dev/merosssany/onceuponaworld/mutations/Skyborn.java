@@ -280,8 +280,8 @@ public class Skyborn extends Mutation {
                 SkyExposure exposure = player.getData(SKY_EXPOSURE_ATTACHMENT);
                 
                 double ratio = (double) exposure.ticks / exposure.maxTicks;
-                if (ratio <= 0.1) {
-                    double dangerPercentage = (0.1 - ratio) / 0.1;
+                if (ratio <= 0.2) {
+                    double dangerPercentage = (0.2 - ratio) / 0.2;
                     
                     if (ticksUntilNextBeat > 0) {
                         ticksUntilNextBeat--;

@@ -1,6 +1,7 @@
 package dev.merosssany.onceuponaworld.mutations;
 
 import dev.merosssany.onceuponaworld.UponAWorld;
+import dev.merosssany.osmiumlib.events.MaxAirSupplyEntityEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -153,15 +154,25 @@ public class Leviathan extends Mutation {
         if (entity instanceof Player player) {
             int level = getMutationLevel(player, name);
             if (level > 0) {
-                event.setRefillAirAmount((int) (maxAir(player, level) / (TIME_TO_REFILL * 20)));
+                event.setRefillAirAmount((int) (maxAir(level) / (TIME_TO_REFILL * 20)));
             }
         }
     }
     
-    @Override
-    public int maxAir(Player player, int lvl) {
+    public int maxAir(int lvl) {
         if (lvl <= 0) return -1;
         return (int) ((1200 * BASE_MINUTES_UNDERWATER) + ((1200 * MINUTES_PER_LVL) * (lvl - 1)));
+    }
+    
+    @SubscribeEvent
+    public void onMaxAirSupplyEntity(MaxAirSupplyEntityEvent event) {
+        if (event.getEntity() instanceof Player player) {
+            int level = getMutationLevel(player, name);
+            
+            if (level > 0) {
+                event.setNewOxygen(maxAir(level));
+            }
+        }
     }
     
     @SubscribeEvent
@@ -171,7 +182,6 @@ public class Leviathan extends Mutation {
         if (player.level().isClientSide) return;
         apply(player.level(), player, getMutationLevel(player, name));
     }
-    
     
     @SubscribeEvent
     public void onLivingEntityUseItem(LivingEntityUseItemEvent.Finish event) {

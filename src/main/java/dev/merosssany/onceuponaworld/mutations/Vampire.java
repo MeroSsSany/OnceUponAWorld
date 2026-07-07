@@ -1,6 +1,7 @@
 package dev.merosssany.onceuponaworld.mutations;
 
 import dev.merosssany.onceuponaworld.UponAWorld;
+import dev.merosssany.osmiumlib.events.PlayerNaturalHealingEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -41,9 +42,13 @@ public class Vampire extends Mutation {
         Objects.requireNonNull(player.getAttribute(Attributes.MOVEMENT_SPEED)).removeModifier(VAMPIRIC_SPEED_MODIFIER);
     }
     
-    @Override
-    public boolean naturalHealing(Player player) {
-        return false;
+    @SubscribeEvent
+    public void onPlayerNaturalHealing(PlayerNaturalHealingEvent event) {
+        Player player = event.getEntity();
+        
+        if (isMutated(player, name)) {
+            event.setCanceled(false);
+        }
     }
     
     @SubscribeEvent

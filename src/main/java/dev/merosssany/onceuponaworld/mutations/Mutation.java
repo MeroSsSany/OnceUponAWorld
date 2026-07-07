@@ -16,14 +16,6 @@ public abstract class Mutation {
         this.displayName = displayName;
     }
     
-    public int maxAir(Player player, int lvl) {
-        return -1;
-    }
-    
-    public boolean naturalHealing(Player player) {
-        return true;
-    }
-    
     public void register(IEventBus bus) {
         bus.register(this);
         if (FMLEnvironment.dist.isClient()) {
@@ -36,14 +28,6 @@ public abstract class Mutation {
     
     public Object getClientEventListener() {
         return null;
-    }
-    
-    public boolean invertedHealAndHarm(Player player) {
-        return false;
-    }
-    
-    public boolean swimInLava() {
-        return false;
     }
     
     public void registerAttachments(DeferredRegister<AttachmentType<?>> register) {}

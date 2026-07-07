@@ -109,6 +109,10 @@ dependencies {
     // The group id is ignored when searching -- in this case, it is "blank"
     // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
 
+    implementation files("libs/osmiumlib-1.0.0-deobf.jar")
+
+    jarJar files("libs/osmiumlib-1.0.0-deobf.jar")
+
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
 
@@ -165,5 +169,12 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+
+tasks.named('jarJar') {
+    // This defines what versions of OsmiumLib are compatible if a player has a standalone version installed
+    targetedVersion("dev.merosssany:osmiumlib") {
+        includeRange "[1.0.0, 2.0.0)" // Matches version 1.0.0 up to (but excluding) 2.0.0
     }
 }

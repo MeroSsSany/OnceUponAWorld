@@ -1,6 +1,7 @@
 package dev.merosssany.onceuponaworld.mutations;
 
 import dev.merosssany.onceuponaworld.registry.ModDamageTypes;
+import dev.merosssany.osmiumlib.events.PlayerNaturalHealingEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -18,6 +19,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import static dev.merosssany.onceuponaworld.mutations.MutationStorage.getMutationLevel;
+import static dev.merosssany.onceuponaworld.mutations.MutationStorage.isMutated;
 
 public class Umbral extends Mutation {
     public static final double DAMAGE_PER_LEVEL = 1;
@@ -40,9 +42,13 @@ public class Umbral extends Mutation {
     
     }
     
-    @Override
-    public boolean naturalHealing(Player player) {
-        return false;
+    @SubscribeEvent
+    public void onPlayerNaturalHealing(PlayerNaturalHealingEvent event) {
+        Player player = event.getEntity();
+        
+        if (isMutated(player, name)) {
+            event.setCanceled(false);
+        }
     }
     
     @SubscribeEvent

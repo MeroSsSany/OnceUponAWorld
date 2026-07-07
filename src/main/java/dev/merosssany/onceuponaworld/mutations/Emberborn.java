@@ -1,6 +1,8 @@
 package dev.merosssany.onceuponaworld.mutations;
 
 import dev.merosssany.onceuponaworld.registry.ModDamageTypes;
+import dev.merosssany.osmiumlib.events.LivingShouldSwimInLiquidEvent;
+import dev.merosssany.osmiumlib.events.LivingSwimSpeedEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.FogType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
@@ -114,9 +117,26 @@ public class Emberborn extends Mutation {
         }
     }
     
-    @Override
-    public boolean swimInLava() {
-        return true;
+    @SubscribeEvent
+    public void onLivingSwimSpeed(LivingSwimSpeedEvent event) {
+        if (event.getEntity() instanceof Player player) {
+            if (isMutated(player, name)) {
+                event.setShouldSwimFaster(true);
+                event.setCanceled(true);
+            }
+        }
+    }
+    
+    @SubscribeEvent
+    public void onLivingShouldSwimInLiquid(LivingShouldSwimInLiquidEvent event) {
+        if (event.getFluidType() == Fluids.LAVA.getFluidType()) {
+            if (event.getEntity() instanceof Player player) {
+                if (isMutated(player, name)) {
+                    event.setShouldSwim(true);
+                    event.setCanceled(true);
+                }
+            }
+        }
     }
     
     @SubscribeEvent
