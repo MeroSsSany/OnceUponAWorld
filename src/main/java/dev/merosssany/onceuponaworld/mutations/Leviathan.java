@@ -288,7 +288,7 @@ public class Leviathan extends Mutation {
                 // Vanilla water fog usually starts around 0.05F and ends at ~15.0F.
                 // Setting the end distance to 120+ gives them pure, unobstructed ocean clarity.
                 event.setNearPlaneDistance(1);
-                event.setFarPlaneDistance(35 + (level * 30.0F));
+                event.setFarPlaneDistance(Math.min(Minecraft.getInstance().gameRenderer.getRenderDistance(), 40 + (level * 30.0F)));
                 
                 event.setCanceled(true);
             }

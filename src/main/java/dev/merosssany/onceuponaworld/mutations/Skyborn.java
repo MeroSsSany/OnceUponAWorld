@@ -4,10 +4,14 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.merosssany.onceuponaworld.UponAWorld;
+import dev.merosssany.onceuponaworld.ability.SkybornAbilities;
 import dev.merosssany.onceuponaworld.attachment.ModAttachments;
 import dev.merosssany.onceuponaworld.hud.StatusBar;
 import dev.merosssany.onceuponaworld.registry.ModDamageTypes;
+import dev.merosssany.onceuponaworld.registry.ModKeyMappings;
 import dev.merosssany.onceuponaworld.registry.ModSoundEvents;
+import dev.merosssany.osmiumlib.networking.ToServerAbilityActivationPayload;
+import dev.merosssany.osmiumlib.util.AbilityHelper;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -32,9 +36,11 @@ import net.minecraft.world.level.LightLayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -56,6 +62,8 @@ public class Skyborn extends Mutation {
             ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "claustrophobia");
     public static final ResourceLocation RED_VIGNETTE =
             ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "textures/gui/vignette/red.png");
+    public static final ResourceLocation SKYBORN =
+            ResourceLocation.fromNamespaceAndPath(UponAWorld.MODID, "skyborn");
     
     public Skyborn() {
         super("skyborn", "Skyborn");
@@ -64,6 +72,9 @@ public class Skyborn extends Mutation {
     @Override
     public void apply(Level level, Player player, int lvl) {
         player.setData(SKY_EXPOSURE_ATTACHMENT, new SkyExposure());
+        AbilityHelper.apply(player, AbilityHelper.create(SKYBORN, lvl, player));
+        UponAWorld.LOGGER.info("Applied at client-side: {}", player.level().isClientSide());
+        
         var registry = player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         var curseOfBinding = registry.getOrThrow(Enchantments.BINDING_CURSE);
         var curseOfVanishing = registry.getOrThrow(Enchantments.VANISHING_CURSE);
@@ -80,6 +91,7 @@ public class Skyborn extends Mutation {
     public void clear(Player player) {
         player.removeData(SKY_EXPOSURE_ATTACHMENT);
         player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+        AbilityHelper.removeAll(player);
     }
     
     public void boost(Player player) {
@@ -88,6 +100,12 @@ public class Skyborn extends Mutation {
         
         FireworkRocketEntity rocket = new FireworkRocketEntity(level, fireworkStack, player);
         level.addFreshEntity(rocket);
+        
+        player.getFoodData().addExhaustion(0.4f);
+    }
+    
+    public static boolean allowFlight(Player player) {
+        return player.getFoodData().getFoodLevel() > 6;
     }
     
     @SubscribeEvent
@@ -100,6 +118,14 @@ public class Skyborn extends Mutation {
             
             if (lvl > 0) {
                 if (player.isCreative()) return;
+                
+                if (player.isFallFlying()) {
+                    player.getFoodData().addExhaustion(0.01f);
+                }
+                
+                if (!allowFlight(player)) {
+                    player.stopFallFlying();
+                }
                 
                 BlockPos pos = player.blockPosition();
                 SkyExposure exposure = player.getData(SKY_EXPOSURE_ATTACHMENT);
@@ -299,6 +325,21 @@ public class Skyborn extends Mutation {
                 } else {
                     ticksUntilNextBeat = 0;
                 }
+            }
+        }
+        
+        @SubscribeEvent
+        public void onClientTickPost(ClientTickEvent.Post event) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.screen != null) return;
+            
+            while (ModKeyMappings.MUTATION_ABILITY_KEY.consumeClick()) {
+                if (!isMutated(mc.player, "skyborn")) return;
+                if (!SkybornAbilities.Boost.canPlayerUse(mc.player)) return;
+                
+                PacketDistributor.sendToServer(
+                        new ToServerAbilityActivationPayload(0)
+                );
             }
         }
     }

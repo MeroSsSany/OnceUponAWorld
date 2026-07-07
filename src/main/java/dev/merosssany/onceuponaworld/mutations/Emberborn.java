@@ -81,14 +81,15 @@ public class Emberborn extends Mutation {
     
     @SubscribeEvent
     public void onPlayerInteractLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+        if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START) return;
+        
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         BlockPos pos = event.getPos();
         Level level = player.level();
         Direction face = event.getFace();
         
-        if (level.isClientSide) return;
-        
+        if (level.isClientSide()) return;
         if (stack.isEmpty()) {
             if (isMutated(player, name) && player.isOnFire()) {
                 BlockState state = level.getBlockState(pos);

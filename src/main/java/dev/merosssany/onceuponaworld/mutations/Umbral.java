@@ -47,7 +47,7 @@ public class Umbral extends Mutation {
         Player player = event.getEntity();
         
         if (isMutated(player, name)) {
-            event.setCanceled(false);
+            event.setCanceled(true);
         }
     }
     

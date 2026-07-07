@@ -3,10 +3,10 @@ package dev.merosssany.onceuponaworld;
 import com.mojang.logging.LogUtils;
 import dev.merosssany.onceuponaworld.attachment.ModAttachments;
 import dev.merosssany.onceuponaworld.blocks.ModBlocks;
-import dev.merosssany.onceuponaworld.events.ClientEvents;
+import dev.merosssany.onceuponaworld.events.ModClientEvents;
 import dev.merosssany.onceuponaworld.events.commands.ModCommandType;
-import dev.merosssany.onceuponaworld.minigame.WheelOfFaith;
 import dev.merosssany.onceuponaworld.mutations.*;
+import dev.merosssany.onceuponaworld.registry.ModAbilityTypes;
 import dev.merosssany.onceuponaworld.registry.ModSoundEvents;
 import dev.merosssany.onceuponaworld.registry.MutationRegistry;
 import net.minecraft.core.registries.Registries;
@@ -19,8 +19,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
-
-import java.io.IOException;
 
 @Mod(UponAWorld.MODID)
 public class UponAWorld {
@@ -55,12 +53,14 @@ public class UponAWorld {
         registry.register(new Umbral());
         registry.register(new Emberborn());
         registry.register(new Skyborn());
+        registry.register(new Vampire());
         
         ModBlocks.register(bus);
-        bus.register(ClientEvents.class);
+        bus.register(ModClientEvents.class);
         ModAttachments.register(bus);
         ModCommandType.register(bus);
         ModSoundEvents.register(bus);
         CREATIVE_MODE_TABS.register(bus);
+        ModAbilityTypes.register(bus);
     }
 }

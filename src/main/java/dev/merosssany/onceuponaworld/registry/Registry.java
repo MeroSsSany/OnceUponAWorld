@@ -18,6 +18,7 @@ public abstract class Registry<K, V> {
     
     public void register(K key, V value) {
         if (containsKey(key)) return;
+        if (containsValue(value)) return;
         entries.put(key, value);
     }
     
@@ -47,5 +48,14 @@ public abstract class Registry<K, V> {
     
     public boolean isEmpty() {
         return entries.isEmpty();
+    }
+    
+    public <T extends V> T get(Class<T> cls) {
+        for (V entry : values()) {
+            if (cls.isAssignableFrom(entry.getClass())) {
+                return cls.cast(entry);
+            }
+        }
+        return null;
     }
 }

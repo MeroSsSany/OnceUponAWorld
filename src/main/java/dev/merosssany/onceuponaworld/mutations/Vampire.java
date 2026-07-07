@@ -47,7 +47,7 @@ public class Vampire extends Mutation {
         Player player = event.getEntity();
         
         if (isMutated(player, name)) {
-            event.setCanceled(false);
+            event.setCanceled(true);
         }
     }
     
@@ -57,7 +57,7 @@ public class Vampire extends Mutation {
         int level = getMutationLevel(player, name);
         
         if (level > 0) {
-            player.getFoodData().setFoodLevel(16);
+            player.getFoodData().setFoodLevel(20);
             BlockPos blockPos = player.blockPosition();
             int lightLevel = player.level().getBrightness(LightLayer.SKY, blockPos);
             
@@ -66,16 +66,13 @@ public class Vampire extends Mutation {
             }
             
             AttributeInstance instance = player.getAttribute(Attributes.MOVEMENT_SPEED);
-            if (instance == null) return;
-            
-            AttributeInstance speedAttribute = player.getAttribute(Attributes.MOVEMENT_SPEED);
-            if (speedAttribute != null) {
+            if (instance != null) {
                 if (player.level().isNight() && lightLevel > 0) {
-                    speedAttribute.addOrUpdateTransientModifier(new AttributeModifier(
+                    instance.addOrUpdateTransientModifier(new AttributeModifier(
                             VAMPIRIC_SPEED_MODIFIER, 0.25f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     ));
                 } else {
-                    speedAttribute.removeModifier(VAMPIRIC_SPEED_MODIFIER);
+                    instance.removeModifier(VAMPIRIC_SPEED_MODIFIER);
                 }
             }
         }

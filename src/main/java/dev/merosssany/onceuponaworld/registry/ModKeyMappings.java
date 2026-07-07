@@ -10,9 +10,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 @EventBusSubscriber(modid = UponAWorld.MODID, value = Dist.CLIENT)
 public class ModKeyMappings {
-    
-    // Define your key mapping holder
-    public static final KeyMapping MUTATION_BOOST_KEY = new KeyMapping(
+    public static final KeyMapping MUTATION_ABILITY_KEY = new KeyMapping(
             "key.onceuponaworld.mutation_use_1",
             InputConstants.Type.KEYSYM,
             InputConstants.KEY_G,
@@ -21,6 +19,6 @@ public class ModKeyMappings {
     
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
-        event.register(MUTATION_BOOST_KEY);
+        event.register(MUTATION_ABILITY_KEY);
     }
 }
