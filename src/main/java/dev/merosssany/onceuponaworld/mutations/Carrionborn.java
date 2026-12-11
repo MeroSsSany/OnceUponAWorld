@@ -194,7 +194,7 @@ public class Carrionborn extends Mutation {
         
         @SubscribeEvent
         public void onRenderGuiLayer(RenderGuiLayerEvent.Pre event) {
-            if (isMutated(Minecraft.getInstance().player, mutation.name)) return;
+            if (!isMutated(Minecraft.getInstance().player, mutation.name)) return;
             if (event.getName().getPath().equals("air_level")) event.setCanceled(true);
         }
     }

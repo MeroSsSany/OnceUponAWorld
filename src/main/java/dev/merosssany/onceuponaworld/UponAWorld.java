@@ -60,7 +60,7 @@ public class UponAWorld {
         ModAttachments.register(bus);
         ModCommandType.register(bus);
         ModSoundEvents.register(bus);
-        CREATIVE_MODE_TABS.register(bus);
+//        CREATIVE_MODE_TABS.register(bus);
         ModAbilityTypes.register(bus);
     }
 }

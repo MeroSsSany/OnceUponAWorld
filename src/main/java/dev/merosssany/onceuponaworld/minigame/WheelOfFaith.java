@@ -2,6 +2,7 @@ package dev.merosssany.onceuponaworld.minigame;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonSyntaxException;
 import dev.merosssany.onceuponaworld.UponAWorld;
 import dev.merosssany.onceuponaworld.mutations.Mutation;
 import dev.merosssany.onceuponaworld.mutations.MutationStorage;
@@ -38,6 +39,9 @@ public class WheelOfFaith {
         Config config;
         try (FileReader reader = new FileReader(PATH.toFile())) {
             config = GSON.fromJson(reader, Config.class);
+        } catch (JsonSyntaxException e) {
+            UponAWorld.LOGGER.error("Cannot load config",e);
+            return;
         }
         
         if (config != null) {
@@ -96,8 +100,10 @@ public class WheelOfFaith {
             );
             
             CommandSourceStack stack = server.createCommandSourceStack().withSuppressedOutput();
-            String resolvedCommand = selectedTwist.command.replace("<$plr>", player.getGameProfile().getName());
-            server.getCommands().performPrefixedCommand(stack, resolvedCommand);
+            for (String command : selectedTwist.command) {
+                String resolvedCommand = command.replace("<$plr>", player.getGameProfile().getName());
+                server.getCommands().performPrefixedCommand(stack, resolvedCommand);
+            }
         }
     }
     
@@ -106,6 +112,6 @@ public class WheelOfFaith {
         player.getServer().sendSystemMessage(player.getDisplayName().copy().append(" has got " + new ArrayList<>(backups).get(random.nextInt(backups.size()))));
     }
     
-    public record ExecCommand(String text, String command) {}
+    public record ExecCommand(String text, String[] command) {}
     public record Config(List<String> goals, List<String> backup, List<ExecCommand> twists) {}
 }

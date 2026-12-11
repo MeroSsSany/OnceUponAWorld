@@ -1,12 +1,17 @@
 package dev.merosssany.onceuponaworld.mutations;
 
 import dev.merosssany.onceuponaworld.registry.ModDamageTypes;
+import dev.merosssany.onceuponaworld.renderer.TranslucentBufferSource;
 import dev.merosssany.osmiumlib.events.PlayerNaturalHealingEvent;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -138,6 +144,7 @@ public class Umbral extends Mutation {
     
     public static class ClientEventListener {
         private final Umbral umbral;
+        private static boolean renderingTranslucentPlayer;
         
         public ClientEventListener(Umbral umbral) {
             this.umbral = umbral;
@@ -169,6 +176,36 @@ public class Umbral extends Mutation {
                         player.setSprinting(false);
                     }
                 }
+            }
+        }
+        
+        @SubscribeEvent
+        public void onRenderLivingPre(RenderLivingEvent.Pre<?, ?> event) {
+            if (!(event.getEntity() instanceof Player player)) return;
+            if (!(isMutated(player, umbral.name))) return;
+            if (renderingTranslucentPlayer) return;
+            float fadeProgress = player.getHealth() / player.getMaxHealth();
+            
+            event.setCanceled(true);
+            MultiBufferSource wrapped = new TranslucentBufferSource(event.getMultiBufferSource(), (int) (255 * fadeProgress));
+            
+            @SuppressWarnings("unchecked")
+            LivingEntityRenderer<Player, EntityModel<Player>> renderer =
+                    (LivingEntityRenderer<Player, EntityModel<Player>>) event.getRenderer();
+            
+            renderingTranslucentPlayer = true;
+            try {
+                float entityYaw = Mth.rotLerp(event.getPartialTick(), player.yRotO, player.getYRot());
+                renderer.render(
+                        player,
+                        entityYaw,
+                        event.getPartialTick(),
+                        event.getPoseStack(),
+                        wrapped,
+                        event.getPackedLight()
+                );
+            } finally {
+                renderingTranslucentPlayer = false;
             }
         }
     }
